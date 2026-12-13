@@ -8,9 +8,10 @@ agent. Read before starting; update before stopping. History lives in Git and th
 
 - **0.2.0 is the first public release.** Authentication behavior is unchanged since 0.1.4.
 - **Native validation** (from private pilots): Linux and Windows 11 setup, sign-in and repeated
-  access verification passed on real workstations. macOS has CI coverage with mocked tools only.
+  access verification passed on real workstations, and several users ran it successfully on macOS.
+  CI also covers all three OSes with mocked tools.
   Details: [validation status](../shared/validation-results.md).
-- **Pending:** native macOS acceptance; observing a real automatic token renewal; a simpler Windows
+- **Pending:** observing a real automatic token renewal; a simpler Windows
   launch command (today it needs `powershell.exe -ExecutionPolicy Bypass -File ...`).
 
 ## Decisions
@@ -38,7 +39,6 @@ agent. Read before starting; update before stopping. History lives in Git and th
 
 ## Roadmap
 
-- Native macOS acceptance (help wanted).
 - A simpler Windows launcher (for example a signed `.cmd` wrapper).
 - GitHub Enterprise Server support (today the host is fixed to `github.com`).
 - Optional organization policy check after setup, read-only, for administrators.

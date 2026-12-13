@@ -11,7 +11,7 @@ This folder is a complete standalone package. Copy or distribute the entire **Ma
 2. Read the [Mac user guide](docs/macos.html) ([Markdown](docs/macos.md)).
 3. Open a terminal in this folder and run the command below, replacing both placeholders.
 
-Use Terminal as your normal desktop user. Approved Homebrew must already be installed. Native macOS validation remains pending.
+Use Terminal as your normal desktop user. Approved Homebrew must already be installed.
 
 ```bash
 bash ./install-macos.sh --repo OWNER/PRIVATE_REPO --user YOUR_GITHUB_LOGIN
@@ -39,7 +39,7 @@ Verification does not initiate browser sign-in. A successful result reports `RES
 
 ## Status
 
-The engine and shell launchers are tested in CI on macOS with mocked tools. **Native macOS acceptance testing (a real sign-in on a real Mac) is still pending**; please report results. See [validation status](docs/validation-results.md).
+Native macOS setup, sign-in and private-repository verification have passed for several users. Observing automatic renewal after a real token expiry, and some edge-case acceptance checks, are still pending. See [validation status](docs/validation-results.md).
 
 ## Options
 

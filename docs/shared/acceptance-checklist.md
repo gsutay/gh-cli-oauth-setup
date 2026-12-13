@@ -8,7 +8,7 @@ results, especially from macOS, are welcome: open an issue with the case, platfo
 |---|---|
 | Linux laptops (Ubuntu/Fedora) | Setup and repeated access verification passed; other cases pending |
 | Windows 11 | OAuth sign-in, keyring storage and access verification passed; other cases pending |
-| macOS Intel / Apple Silicon | Tester needed |
+| macOS | Setup, sign-in and access verification passed for several users; other cases pending |
 
 Record the OS release, architecture, shell, Python/Git/CLI versions, package manager, run ID and result for each case. Do not record credential values or device codes. Use an existing private repo with read permission; no special content is required.
 
@@ -43,7 +43,7 @@ For auto-refresh, record expiry metadata before and after a normal verification 
 2. Review `setup.log` and `result.json`; fix any prerequisite issues.
 3. Re-run verification to confirm repeatability.
 4. Repeat on Windows 11, including a new PowerShell session after installation.
-5. Test macOS natively before distributing that installer.
+5. Repeat on macOS (Intel and Apple Silicon where available).
 6. Record outcomes against the [security boundaries](security-boundaries.md) before describing a platform as ready.
 
 A platform is rollout-ready only after its required native cases pass and remaining exceptions have an owner. Do not infer all platforms are ready from one Linux pass.

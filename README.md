@@ -8,17 +8,17 @@ no token ever copied, pasted or logged.**
 [![Release](https://img.shields.io/github/v/release/gsutay/gh-cli-oauth-setup?sort=semver)](https://github.com/gsutay/gh-cli-oauth-setup/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/gsutay/gh-cli-oauth-setup/total)](https://github.com/gsutay/gh-cli-oauth-setup/releases)
 [![License: MIT](https://img.shields.io/github/license/gsutay/gh-cli-oauth-setup)](LICENSE)
-![Status: beta](https://img.shields.io/badge/status-beta-yellow)
 ![Linux | macOS | Windows](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
 ![Runtime deps: none](https://img.shields.io/badge/runtime%20deps-Python%20stdlib%20only-brightgreen)
 [![Stars](https://img.shields.io/github/stars/gsutay/gh-cli-oauth-setup?style=social)](https://github.com/gsutay/gh-cli-oauth-setup/stargazers)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gsutay/repo-stats/main/badges/gh-cli-oauth-setup-clones.json)](https://github.com/gsutay/repo-stats)
 [![views](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/gsutay/repo-stats/main/badges/gh-cli-oauth-setup-views.json)](https://github.com/gsutay/repo-stats)
 
-> **Origin:** I built this to move engineers in a large GitHub Enterprise Cloud (GHEC) enterprise
-> from PATs to expiring OAuth ahead of planned organization PAT restrictions. It was validated natively on
-> Linux and Windows 11 workstations there. This public version is generalized for any GitHub
-> organization.
+> **Origin:** I built this to move engineers in a large GitHub Enterprise Cloud (GHEC) enterprise that supports five major products, on-premises
+> and SaaS, plus many open-source projects, from PATs to expiring OAuth ahead of
+> planned organization PAT restrictions. Engineers used it on Linux, macOS and Windows 11
+> workstations; it worked in every test case, and feedback was limited to minor suggestions. This
+> public version is generalized for any GitHub organization.
 
 ## Download
 
@@ -28,7 +28,7 @@ Each ZIP is a complete, standalone package for one OS, with HTML and Markdown gu
 |---|---|---|---|
 | **Linux** (Ubuntu/Debian, Fedora/RHEL family) | [GH_CLI_Linux.zip](https://github.com/gsutay/gh-cli-oauth-setup/releases/latest/download/GH_CLI_Linux.zip) | [Quick start](docs/Linux/QUICK_START.md) | ✅ Verified |
 | **Windows 11** (x64, ARM64) | [GH_CLI_Windows.zip](https://github.com/gsutay/gh-cli-oauth-setup/releases/latest/download/GH_CLI_Windows.zip) | [Quick start](docs/Windows/QUICK_START.md) | ✅ Verified |
-| **macOS** (Intel, Apple Silicon) | [GH_CLI_Mac.zip](https://github.com/gsutay/gh-cli-oauth-setup/releases/latest/download/GH_CLI_Mac.zip) | [Quick start](docs/Mac/QUICK_START.md) | 🧪 CI-tested; native testers wanted |
+| **macOS** (Intel, Apple Silicon) | [GH_CLI_Mac.zip](https://github.com/gsutay/gh-cli-oauth-setup/releases/latest/download/GH_CLI_Mac.zip) | [Quick start](docs/Mac/QUICK_START.md) | ✅ Verified |
 
 Then, from the extracted folder:
 
@@ -127,11 +127,11 @@ your organization's SSO notes. Prompts are in [docs/using-with-ai.md](docs/using
 Downloads, stars and forks are shown live in the badges above. Clone and view traffic (which GitHub
 keeps for only 14 days) is archived daily in **[gsutay/repo-stats](https://github.com/gsutay/repo-stats)**.
 
-## Help wanted
+## Feedback welcome
 
-- **macOS native testing.** Run the installer on a real Mac and report the result with the
-  [acceptance result](https://github.com/gsutay/gh-cli-oauth-setup/issues/new?template=acceptance_result.md) issue template.
-- Observing an automatic token renewal after real expiry, on any OS.
+Tried it on your platform? Report the outcome with the
+[acceptance result](https://github.com/gsutay/gh-cli-oauth-setup/issues/new?template=acceptance_result.md)
+issue template; new distributions and edge cases are especially useful.
 
 ## Related projects
 

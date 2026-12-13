@@ -1,6 +1,6 @@
 # macOS user manual
 
-**Native macOS acceptance testing is pending (help wanted: see the [acceptance checklist](../shared/acceptance-checklist.md)).** The shared engine and shell launchers are tested in CI on macOS with mocked tools.
+Native macOS setup, sign-in and private-repository verification have passed for several users. The shared engine and shell launchers are also tested in CI on macOS. See the [acceptance checklist](../shared/acceptance-checklist.md).
 
 ## Before you start
 
