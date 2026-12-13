@@ -1,0 +1,21 @@
+# Generated packages (published by the release workflow, never committed)
+build/
+dist/
+
+# Created when the scripts run: never commit
+logs/
+backups/
+.gh-workstation-setup.lock
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+
+# Credentials and local environment
+*.pem
+*.key
+.env
+.env.*
+.envrc

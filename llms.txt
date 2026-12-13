@@ -1,0 +1,30 @@
+# gh-cli-oauth-setup
+
+> Cross-platform (Linux, macOS, Windows) workstation setup that moves developers from personal access tokens to expiring GitHub CLI OAuth stored in the OS keyring, then proves private-repository access with read-only API and Git HTTPS checks that use only the GitHub CLI credential. One Python standard-library engine, thin Bash/PowerShell launchers, standalone attested release packages per OS.
+
+## Start here
+- [README](README.md): downloads, how it works, highlights
+- [AGENTS.md](AGENTS.md): commands, layout, invariants for AI agents
+- [Current state and decisions](docs/dev/STATUS.md)
+
+## Users
+- [Linux quick start](docs/Linux/QUICK_START.md), [manual](docs/Linux/linux.md)
+- [macOS quick start](docs/Mac/QUICK_START.md), [manual](docs/Mac/macos.md)
+- [Windows quick start](docs/Windows/QUICK_START.md), [manual](docs/Windows/windows.md)
+- [Troubleshooting](docs/shared/troubleshooting.md)
+
+## Design and security
+- [Engineering design](docs/shared/technical-notes.md)
+- [Security boundaries](docs/shared/security-boundaries.md)
+- [Validation status](docs/shared/validation-results.md), [Acceptance checklist](docs/shared/acceptance-checklist.md)
+
+## Code
+- [src/shared/setup.py](src/shared/setup.py): the engine
+- [src/posix/launch.sh](src/posix/launch.sh), [src/Windows/Launch-GhSetup.ps1](src/Windows/Launch-GhSetup.ps1): launchers
+- [scripts/build.py](scripts/build.py), [scripts/check.py](scripts/check.py): packaging
+- [tests/test_setup.py](tests/test_setup.py), [tests/smoke_launchers.py](tests/smoke_launchers.py)
+
+## Optional
+- [Using this repo with AI agents](docs/using-with-ai.md)
+- [Build and test](docs/development/build-and-test.md), [Releasing](docs/development/releasing.md), [Layout](docs/development/repository-layout.md)
+- [CHANGELOG](CHANGELOG.md), [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md)

@@ -1,0 +1,8 @@
+# Lint settings used locally and in CI (.github/workflows/ci.yml).
+target-version = "py39"
+
+[lint]
+select = ["E", "F", "W", "B", "UP"]
+# The engine and tests use long single-line statements and compact test fixtures on purpose;
+# line length and semicolons are style, not correctness, so they aren't enforced here.
+ignore = ["E501", "E702"]
