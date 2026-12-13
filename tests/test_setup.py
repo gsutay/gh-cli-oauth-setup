@@ -68,6 +68,13 @@ class PolicyTests(unittest.TestCase):
             self.assertNotIn(secret, cleaned)
 
 
+def not_admin():
+    """Simulate a non-administrator session (CI's Windows runners run as administrator)."""
+    if os.name == 'nt':
+        return patch('ctypes.windll.shell32.IsUserAnAdmin', return_value=0)
+    return contextlib.nullcontext()
+
+
 class FlowTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -77,7 +84,12 @@ class FlowTests(unittest.TestCase):
         self.output = contextlib.redirect_stdout(io.StringIO())
         self.output.__enter__()
         self.app = setup.Setup(self.args)
-        self.app.gh, self.app.git = '/fake/gh', '/fake/git'
+        # Absolute in the host OS's own terms: Python 3.13+ no longer treats '/fake/gh' as
+        # absolute on Windows, and the helper check compares Windows paths there.
+        if self.app.system == 'Windows':
+            self.app.gh, self.app.git = r'C:\fake\gh.exe', r'C:\fake\git.exe'
+        else:
+            self.app.gh, self.app.git = '/fake/gh', '/fake/git'
         self.entry = valid_entry()
         self.calls = []
         self.private = True
@@ -101,7 +113,7 @@ class FlowTests(unittest.TestCase):
         elif cmd[1:3] == ['config', 'get']:
             out = 'enabled' if cmd[3] == 'expiring_credentials' else 'https'
         elif '--get-all' in cmd:
-            out = '\0!/fake/gh auth git-credential\0'
+            out = "\0!'" + self.app.gh + "' auth git-credential\0"  # quoted, as GitHub CLI writes it
         elif '--get-regexp' in cmd:
             out = self.route
         elif cmd[1] == 'api':
@@ -211,7 +223,8 @@ class FlowTests(unittest.TestCase):
 
     def test_environment_override_is_not_removed(self):
         self.app.env = {'GH_TOKEN': 'SENTINEL'}
-        with patch('os.geteuid', return_value=1000, create=True), self.assertRaises(setup.Failure) as error:
+        with patch('os.geteuid', return_value=1000, create=True), not_admin(), \
+                self.assertRaises(setup.Failure) as error:
             self.app.preflight()
         self.assertEqual(error.exception.code, 11)
         self.assertEqual(self.app.env['GH_TOKEN'], 'SENTINEL')
