@@ -137,6 +137,9 @@ issue template; new distributions and edge cases are especially useful.
 
 - **[github-app-ci-auth](https://github.com/gsutay/github-app-ci-auth)**: the same goal for CI. It
   replaces PATs in GitHub Actions with per-team, read-only GitHub Apps.
+- **[detect-secrets-enterprise](https://github.com/gsutay/detect-secrets-enterprise)**: roll out
+  secret scanning with detect-secrets across an enterprise: a hash-locked developer setup for Linux,
+  macOS and Windows, plus the phased rollout playbook.
 
 ## Contributing, security and license
 
